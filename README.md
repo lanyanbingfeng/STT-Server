@@ -13,7 +13,7 @@
 - 本机地址：`http://127.0.0.1:9700`
 - 局域网地址：`http://<本机IP>:9700`（同网段的头显、手机、其他电脑都能用）
 
-首次启动会自动创建 `.venv` 并装依赖（约 1-2 分钟）。
+首次启动会自动创建 `.venv` 并装依赖（约 1-2 分钟）；若 `models/` 为空，还会自动从国内镜像下载模型（约 237MB），下载完成后自动启动服务。
 
 ---
 
@@ -32,10 +32,10 @@ start.bat
 
 脚本会自动：建虚拟环境 → 装依赖 → 加载模型 → 起服务。
 
-### 3. 下载模型（如果 `models/` 目录是空的）
+### 3. 模型下载（`start.bat` 会自动完成，无需手动操作）
 
-运行 `download-model.bat`（自动从 HuggingFace 下载约 237MB 的 int8 模型到 `models/speech-recognition/`），
-或手动从下面地址下载后解压：
+`start.bat` 检测不到模型时会自动调用 `download-model.bat` 从 hf-mirror 镜像下载（约 237MB）；
+也可以单独运行 `download-model.bat`，或手动从下面地址下载后解压：
 
 - 模型仓库：<https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09>
 - 解压后目录结构必须是：
